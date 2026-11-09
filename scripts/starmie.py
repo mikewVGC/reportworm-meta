@@ -132,16 +132,24 @@ def main():
 
             team = []
             for mon in player['team']:
-                mon_code = mon['altcode'] if len(mon['altcode']) else mon['code']
+                mon_code = mon['code']
+                if mon['alt']:
+                    mon_code = mon['alt']['code']
+
                 team.append(mon_code)
 
                 if mon_code not in mon_lookup:
-                    mon_name = mon['altname'] if len(mon['altname']) else mon['name']
+                    mon_name = mon['name']
+                    dex = mon['dex']
+
+                    if mon['alt']:
+                        mon_name = mon['alt']['name']
+                        dex = mon['alt']['dex']
 
                     mon_lookup[mon_code] = {
                         'code': mon_code,
                         'name': mon_name,
-                        'dex': mon['dex'],
+                        'dex': dex,
                         'pos': sprite_coords[mon_code] if mon_code in sprite_coords else [],
                     }
 
@@ -305,7 +313,7 @@ def main():
             continue
 
         for player in event['standings'].values():
-            player_team = [ m['altcode'] if len(m['altcode']) else m['code'] for m in player['team'] ]
+            player_team = [ m['alt']['code'] if m['alt'] else m['code'] for m in player['team'] ]
 
             for n, m in enumerate(meta['meta']):
                 for i, team_info in enumerate(m['data']):
