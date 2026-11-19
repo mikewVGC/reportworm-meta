@@ -379,8 +379,8 @@ wheels = [
 
 [[package]]
 name = "reportworm-builder"
-version = "1.0.9"
-source = { git = "https://github.com/mikewVGC/reportworm-builder.git#5e14a789f36863a5a147cd9a0ee8faa0f8296ffc" }
+version = "1.2.4"
+source = { git = "https://github.com/mikewVGC/reportworm-builder.git#2f65189866cb702baad2185e5cab20a9ab30c40b" }
 dependencies = [
     { name = "setuptools" },
     { name = "twine" },

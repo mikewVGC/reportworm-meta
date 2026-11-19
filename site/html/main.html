@@ -4,6 +4,8 @@ __TEMPLATE_HEADER__
 
 <div id="app">
 
+    __SITES_NAV_MENU__
+
     <Transition>
         <section class="popup-main" @click.self.stop="closePopup()" v-if="showTeam" v-cloak>
             <div class="popup">
@@ -423,6 +425,10 @@ import { createApp } from 'vue';
 import App from '__SCRIPT_FILE__';
 export default App;
 const app = createApp(App).mount('#app');
+
+app.setBootstrapData({
+    sitesNav: JSON.parse('__SITES_NAV_DATA__'),
+});
 
 app.init();
 </script>

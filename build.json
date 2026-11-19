@@ -70,6 +70,22 @@
                     ]
                 },
                 {
+                    "token": "__SITES_NAV_MENU__",
+                    "type": "sites_nav",
+                    "nav_type": "menu"
+                },
+                {
+                    "token": "__SITES_NAV_DATA__",
+                    "type": "sites_nav",
+                    "nav_type": "bootstrap",
+                    "active": "reportworm-meta"
+                },
+                {
+                    "token": "__SITES_NAV_STYLESHEET__",
+                    "type": "sites_nav",
+                    "nav_type": "stylesheet"
+                },
+                {
                     "token": "__VUE__",
                     "type": "flag",
                     "name": "mode",

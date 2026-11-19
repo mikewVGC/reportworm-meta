@@ -1,6 +1,8 @@
 export default {
     data() {
         return {
+            sitesNav: [],
+
             currentRoute: '',
             currentView: 'loading',
 
@@ -138,6 +140,10 @@ export default {
             this.setCurrentRoute(chips.slice(1).join('/'));
 
             this.getReport();
+        },
+
+        setBootstrapData(bootstrap) {
+            this.sitesNav = bootstrap.sitesNav;
         },
 
         setCurrentRoute(route) {
