@@ -242,7 +242,7 @@ table#meta-teams td:nth-child(9) {
     width: 40px;
     height: 30px;
     display: inline-block;
-    background: url(/static/img/pokemonicons-sheet.png) no-repeat;
+    background: url(/static/img/pokemonicons-sheet.png?1) no-repeat;
     overflow: hidden;
     text-indent: -9999em;
     image-rendering: pixelated;
