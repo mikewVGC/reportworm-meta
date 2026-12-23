@@ -47,7 +47,7 @@ __TEMPLATE_HEADER__
                                         target="_blank"
                                     >{{ player['name'] }}<div class="sm-icon ext-link-icon"></div></a>
                                     <em>{{ player.phase == "p2" ? "Phase Two" : "Top Cut" }}</em>
-                                    <div v-if="player.team">
+                                    <div v-if="player.team" class="team-container">
                                         <div
                                             v-for="mon in player.team"
                                             class="monicon"
