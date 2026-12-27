@@ -173,12 +173,11 @@ def main():
                 player_phase = "p2"
 
             player_teams[team_hash].append({
-                "link": f"{event_info['year']}/{event_info['code']}/player/{player['code']}",
-                "name": player['name'],
+                "event": event_info['code'],
+                "pcode": player['code'],
+                "pname": player['name'],
                 "place": player['place'],
                 "phase": player_phase,
-                "event": event_info['name'],
-                "players": event_info['playerCount'],
             })
 
             if len(mega_hash):
@@ -192,11 +191,11 @@ def main():
                 )
 
                 player_teams[mega_hash].append({
-                    "link": f"{event_info['year']}/{event_info['code']}/player/{player['code']}",
-                    "name": player['name'],
+                    "event": event_info['code'],
+                    "pcode": player['code'],
+                    "pname": player['name'],
                     "place": player['place'],
                     "phase": player_phase,
-                    "event": event_info['name'],
                     "team": sorted_team,
                     "players": event_info['playerCount'],
                 })
@@ -245,7 +244,6 @@ def main():
     elif len(grouped_counts[1]) > 75:
         min_count[1] = 5
 
-    meta_mons = {}
 
     for size in sorted(grouped_counts.keys()):
         meta_info = {
@@ -259,8 +257,6 @@ def main():
             if count < min_count[size] and max_count[size] > min_count[size]:
                 continue
 
-            team_hash = '-'.join(sorted(subset))
-
             # show megas first
             team_sorted = sorted(subset, key=lambda m: (
                     not m.endswith("megax"),
@@ -271,6 +267,8 @@ def main():
                 )
             )
 
+            team_hash = '-'.join(sorted(subset))
+
             meta_info['data'].append({
                 "count": count,
                 "total": 0,
@@ -279,24 +277,20 @@ def main():
                 "mons": team_sorted,
                 "teams": player_teams[team_hash] if team_hash in player_teams else [],
             })
-
-            # commented out since this leaves out some mons for some reason...
-            """
-            # capture only mons used for the teams we're looking at
-            if team_hash in player_teams:
-                for player in player_teams[team_hash]:
-                    if 'team' not in player:
-                        continue
-                    for mon in player['team']:
-                        if mon not in meta_mons:
-                            meta_mons[mon] = mon_lookup[mon]
-            """
             
         meta['meta'].append(meta_info)
 
-    meta['lookup'] = mon_lookup
+
+    meta_mons = {}
+    for team_data in meta['meta']:
+        for mon_data in team_data['data']:
+            for mon in mon_data['mons']:
+                if mon not in meta_mons:
+                    meta_mons[mon] = mon_lookup[mon]
+
+    #meta['lookup'] = mon_lookup
     # use the smaller mon lookup
-    #meta['lookup'] = meta_mons
+    meta['lookup'] = meta_mons
 
     # loop through events again to collect winrates
     for event_info in events:

@@ -10,7 +10,7 @@ export default {
             showCredits: false,
 
             info: {},
-            events: [],
+            events: {},
             monLookup: {},
             
             metaMons: [],
@@ -168,8 +168,11 @@ export default {
                 return r.json();
             }).then(d => {
                 this.info = d.info;
-                this.events = d.events;
                 this.monLookup = d.lookup;
+
+                for (let eventData of d.events) {
+                    this.events[eventData.code] = eventData;
+                }
 
                 for (let metaData of d.meta) {
                     switch (metaData.size) {
@@ -295,6 +298,13 @@ export default {
 
         showTeamPopup(teamData) {
             this.teamPlayers = teamData.monData;
+
+            this.teamPlayers.teams.forEach((t, i) => {
+                let ev = this.events[t.event];
+                this.teamPlayers.teams[i].link = `${ev.year}/${t.event}/player/${t.pcode}`;
+                this.teamPlayers.teams[i].players = ev.players;
+                this.teamPlayers.teams[i].ename = ev.name;
+            });
 
             this.teamPlayers.fullTeamString = []
             this.teamPlayers.mons.forEach((m) => {
