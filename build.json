@@ -3,13 +3,78 @@
         "steps": [
             "pack",
             "copy",
-            "build"
+            "build",
+            "terms",
+            "privacy"
         ],
         "refs": {
             "tpl": "site/html",
             "js": "site/js",
             "css": "site/css"
         },
+        "common": [
+            {
+                "type": "html",
+                "tokens": [
+                    {
+                        "token": "__TEMPLATE_HEADER__",
+                        "type": "tpl",
+                        "ref": "head"
+                    },
+                    {
+                        "token": "__GOOGLE_ANALYTICS__",
+                        "type": "tpl",
+                        "ref": "analytics"
+                    },
+                    {
+                        "token": "__GOOGLE_TAG__",
+                        "type": "value",
+                        "location": "config",
+                        "key": "google_tag"
+                    },
+                    {
+                        "token": "__SITES_NAV_MENU__",
+                        "type": "sites_nav",
+                        "nav_type": "menu"
+                    },
+                    {
+                        "token": "__SITES_NAV_DATA__",
+                        "type": "sites_nav",
+                        "nav_type": "bootstrap",
+                        "active": "reportworm-meta"
+                    },
+                    {
+                        "token": "__STYLESHEET_FILE__",
+                        "type": "flag",
+                        "name": "mode",
+                        "values": [
+                            { "value": "prod", "type": "filename", "location": "/static/main.min.css", "ts": true },
+                            { "values": [ "dev", "local" ], "type": "filename", "location": "/static/main.css", "ts": true }
+                        ]
+                    },
+                    {
+                        "token": "__SITES_NAV_STYLESHEET__",
+                        "type": "sites_nav",
+                        "nav_type": "stylesheet"
+                    },
+                    {
+                        "token": "__TEMPLATE_NAV_MAIN__",
+                        "type": "tpl",
+                        "ref": "nav-main"
+                    },
+                    {
+                        "token": "__TEMPLATE_FOOTER__",
+                        "type": "tpl",
+                        "ref": "footer"
+                    },
+                    {
+                        "token": "__YEAR__",
+                        "type": "date",
+                        "value": "year"
+                    }
+                ]
+            }
+        ],
         "pack": {
             "type": "command",
             "condition": {
@@ -45,47 +110,6 @@
             "out": "public/index.html",
             "tokens": [
                 {
-                    "token": "__TEMPLATE_HEADER__",
-                    "type": "tpl",
-                    "ref": "head"
-                },
-                {
-                    "token": "__GOOGLE_ANALYTICS__",
-                    "type": "tpl",
-                    "ref": "analytics"
-                },
-                {
-                    "token": "__GOOGLE_TAG__",
-                    "type": "value",
-                    "location": "config",
-                    "key": "google_tag"
-                },
-                {
-                    "token": "__STYLESHEET_FILE__",
-                    "type": "flag",
-                    "name": "mode",
-                    "values": [
-                        { "value": "prod", "type": "filename", "location": "/static/main.min.css", "ts": true },
-                        { "values": [ "dev", "local" ], "type": "filename", "location": "/static/main.css", "ts": true }
-                    ]
-                },
-                {
-                    "token": "__SITES_NAV_MENU__",
-                    "type": "sites_nav",
-                    "nav_type": "menu"
-                },
-                {
-                    "token": "__SITES_NAV_DATA__",
-                    "type": "sites_nav",
-                    "nav_type": "bootstrap",
-                    "active": "reportworm-meta"
-                },
-                {
-                    "token": "__SITES_NAV_STYLESHEET__",
-                    "type": "sites_nav",
-                    "nav_type": "stylesheet"
-                },
-                {
                     "token": "__VUE__",
                     "type": "flag",
                     "name": "mode",
@@ -96,11 +120,6 @@
                     ]
                 },
                 {
-                    "token": "__TEMPLATE_FOOTER__",
-                    "type": "tpl",
-                    "ref": "footer"
-                },
-                {
                     "token": "__SCRIPT_FILE__",
                     "type": "flag",
                     "name": "mode",
@@ -108,12 +127,21 @@
                         { "value": "prod", "type": "filename", "location": "/static/main.min.js", "ts": true },
                         { "values": [ "dev", "local" ], "type": "filename", "location": "/static/main.js", "ts": true }
                     ]
-                },
-                {
-                    "token": "__YEAR__",
-                    "type": "date",
-                    "value": "year"
                 }
+            ]
+        },
+        "terms": {
+            "type": "html",
+            "base-ref": "terms",
+            "out": "public/static/terms.html",
+            "tokens": [
+            ]
+        },
+        "privacy": {
+            "type": "html",
+            "base-ref": "privacy",
+            "out": "public/static/privacy.html",
+            "tokens": [
             ]
         }
     },
