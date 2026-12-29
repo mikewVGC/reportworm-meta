@@ -2,6 +2,8 @@ config.json
 public/data/*
 public/static/*.js
 public/static/*.css
+public/static/privacy.html
+public/static/terms.html
 public/static/img/pokemonicons-sheet.png
 public/index.html
 venv
