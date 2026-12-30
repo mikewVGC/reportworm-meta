@@ -11,6 +11,7 @@ export default {
 
             info: {},
             events: {},
+            teams: [],
             monLookup: {},
             
             metaMons: [],
@@ -62,6 +63,7 @@ export default {
                     return {
                         info: this.info,
                         events: this.events,
+                        teams: this.teams,
                         monLookup: this.monLookup,
                         metaMons: this.metaMons,
                         metaCores: this.metaCores,
@@ -169,6 +171,7 @@ export default {
             }).then(d => {
                 this.info = d.info;
                 this.monLookup = d.lookup;
+                this.teams = d.teams;
 
                 for (let eventData of d.events) {
                     this.events[eventData.code] = eventData;
@@ -300,10 +303,14 @@ export default {
             this.teamPlayers = teamData.monData;
 
             this.teamPlayers.teams.forEach((t, i) => {
-                let ev = this.events[t.event];
-                this.teamPlayers.teams[i].link = `${ev.year}/${t.event}/player/${t.pcode}`;
-                this.teamPlayers.teams[i].players = ev.players;
-                this.teamPlayers.teams[i].ename = ev.name;
+                if (Number.isInteger(t)) {
+                    let team = this.teams[t];
+                    let ev = this.events[team.event];
+                    this.teamPlayers.teams[i] = team;
+                    this.teamPlayers.teams[i].link = `${ev.year}/${team.event}/player/${team.pcode}`;
+                    this.teamPlayers.teams[i].players = ev.players;
+                    this.teamPlayers.teams[i].ename = ev.name;
+                }
             });
 
             this.teamPlayers.fullTeamString = []
@@ -335,6 +342,7 @@ export default {
             props: [
                 'info',
                 'events',
+                'teams',
                 'monLookup',
                 'metaMons',
                 'metaCores',
@@ -434,6 +442,7 @@ export default {
             emits: [
                 'sort-data',
                 'show-team',
+                'search-data',
             ],
         },
     },

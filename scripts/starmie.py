@@ -95,6 +95,7 @@ def main():
             "build": datetime.now(tz=timezone.utc).strftime("%b %d, %Y %H:%M %Z"),
         },
         "events": [],
+        "teams": [],
         "meta": [],
         "lookup": {},
     }
@@ -172,24 +173,25 @@ def main():
             if player['cut'] == False and player['p2'] == True:
                 player_phase = "p2"
 
+            sorted_team = sorted(team, key=lambda m: (
+                    not m.endswith("megax"),
+                    not m.endswith("megay"),
+                    not m.endswith("megaz"),
+                    not m.endswith("mega"),
+                    m,
+                )
+            )
+
             player_teams[team_hash].append({
                 "event": event_info['code'],
                 "pcode": player['code'],
                 "pname": player['name'],
                 "place": player['place'],
                 "phase": player_phase,
+                "team": sorted_team,
             })
 
             if len(mega_hash):
-                sorted_team = sorted(team, key=lambda m: (
-                        not m.endswith("megax"),
-                        not m.endswith("megay"),
-                        not m.endswith("megaz"),
-                        not m.endswith("mega"),
-                        m,
-                    )
-                )
-
                 player_teams[mega_hash].append({
                     "event": event_info['code'],
                     "pcode": player['code'],
@@ -197,14 +199,30 @@ def main():
                     "place": player['place'],
                     "phase": player_phase,
                     "team": sorted_team,
-                    "players": event_info['playerCount'],
                 })
 
-        for hash, players in player_teams.items():
-            player_teams[hash] = sorted(players, key=lambda p: (
-                    p['place']
-                )
-            )
+            for mon in team:
+                if mon not in player_teams:
+                    player_teams[mon] = []
+                player_teams[mon].append({
+                    "event": event_info['code'],
+                    "pcode": player['code'],
+                    "pname": player['name'],
+                    "place": player['place'],
+                    "phase": player_phase,
+                    "team": sorted_team,
+                })
+
+    seen = set()
+    for hash, team_info in player_teams.items():
+        for team in team_info:
+            json_team = json.dumps(team)
+            if json_team not in seen:
+                seen.add(json_team)
+                meta['teams'].append(team)
+    del seen
+
+    meta['teams'] = sorted(meta['teams'], key=lambda p: (p['place']))
 
     counts = Counter()
 
@@ -267,28 +285,44 @@ def main():
                 )
             )
 
-            team_hash = '-'.join(sorted(subset))
-
             meta_info['data'].append({
                 "count": count,
                 "total": 0,
                 "wins": 0,
                 "losses": 0,
                 "mons": team_sorted,
-                "teams": player_teams[team_hash] if team_hash in player_teams else [],
+                "teams": [],
             })
+
+        for i, minfo in enumerate(meta_info['data']):
+            for j, mteams in enumerate(meta['teams']):
+                if all(mon in mteams['team'] for mon in minfo['mons']):
+                    meta_info['data'][i]['teams'].append(j)
             
         meta['meta'].append(meta_info)
 
 
     meta_mons = {}
+    for team in meta['teams']:
+        for mon in team['team']:
+            if mon not in meta_mons:
+                meta_mons[mon] = mon_lookup[mon]            
+
+    """
     for team_data in meta['meta']:
         for mon_data in team_data['data']:
             for mon in mon_data['mons']:
                 if mon not in meta_mons:
                     meta_mons[mon] = mon_lookup[mon]
+            for team in mon_data['teams']:
+                ...
+                #if 'team' not in team:
+                #    continue
+                #for mon in team['team']:
+                #    if mon not in meta_mons:
+                #        meta_mons[mon] = mon_lookup[mon]
+    """
 
-    #meta['lookup'] = mon_lookup
     # use the smaller mon lookup
     meta['lookup'] = meta_mons
 

@@ -321,12 +321,15 @@ __TEMPLATE_HEADER__
                     <tbody>
                         <tr v-for="monData in monDataHalf">
                             <td>
-                                <div
-                                    v-for="mon in monData.mons"
-                                    class="monicon"
-                                    :style="{ backgroundPosition: getSpritePos(mon) }"
-                                    :title="getMonData(mon).name"
-                                ></div>
+                                <a href="" @click="showTeamPopup(monData)">
+                                    <div
+                                        v-for="mon in monData.mons"
+                                        class="monicon"
+                                        :style="{ backgroundPosition: getSpritePos(mon) }"
+                                        :title="getMonData(mon).name"
+                                    ></div>
+                                    <div class="sm-icon mag-icon"></div>Results
+                                </a>
                             </td>
                             <td>{{ monData.count }}</td>
                             <td>{{ monData.total }}</td>

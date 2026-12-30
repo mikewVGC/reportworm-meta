@@ -35,6 +35,8 @@ There are some options but you probably won't need them.
 
 ## Auto Builder (Watchog)
 
+**NOTE** Watchog has been made obsolete by another project.
+
 Ideally this would just function on its own without needing to rebuild any time there's new data. So, you can run `watchog` to monitor your data directory (`config.data_dir`).
 
 ```

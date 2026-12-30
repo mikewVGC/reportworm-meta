@@ -215,7 +215,7 @@ table#meta-teams td:nth-child(9) {
 .meta-half {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-gap: 1em;
+    grid-gap: .5em;
 }
 
 .meta-half > div {
@@ -228,14 +228,17 @@ table#meta-teams td:nth-child(9) {
 
 .meta-half table td:nth-child(5) {
     text-align: right;
+    font-size: .9em;
 }
 
 .meta-half table td:nth-child(6) {
     text-align: center;
+    font-size: .9em;
 }
 
 .meta-half table td:nth-child(7) {
     text-align: left;
+    font-size: .9em;
 }
 
 .meta-info {
@@ -246,6 +249,17 @@ table#meta-teams td:nth-child(9) {
 
 .meta-info p:last-child {
     text-align: right;
+}
+
+.meta-mons-half td:first-child {
+    text-align: center;
+    text-wrap: nowrap;
+    font-size: .9em;
+}
+
+.meta-mons-half .monicon {
+    display: block;
+    margin-left: 1em;
 }
 
 .monicon {
@@ -389,12 +403,15 @@ table#meta-teams td:nth-child(9) {
 /* mobile */
 @media (max-width: 45.5em) {
     .popup-main {
+        padding-top: 0;
     }
 
     .popup {
-        left: 0;
+        left: 2px;
+        top: 2px;
+        height: calc(100% - 2em - 6px);
         margin-left: 0;
-        width: calc(100% - 2em - 2px);
+        width: calc(100% - 2em - 6px);
     }
 
     .meta-half {
@@ -488,6 +505,10 @@ table#meta-teams td:nth-child(9) {
 
     .team-container {
         width: 240px;
+    }
+
+    #player-team-info .team-container {
+        width: 120px;
     }
 }
 
